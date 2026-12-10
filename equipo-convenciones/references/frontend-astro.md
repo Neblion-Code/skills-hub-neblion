@@ -78,10 +78,10 @@ El proyecto debe tener **uno u otro, no ambos**. Durante la auditoría:
 **Debe existir:**
 - `wrangler.jsonc` en la raíz
 - `wrangler` como dependencia de desarrollo
-- Variable de repositorio `DEPLOY_TARGET=worker` (GitHub: Settings > Secrets and variables > Actions > Variables)
-- Secretos de repositorio: `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`
+- Variable de repositorio `DEPLOY_TARGET=worker` (configurada automáticamente durante la creación)
+- Secretos de repositorio: `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` (solicitados y configurados automáticamente)
 
-**NO debe existir** (borrar con confirmación explícita):
+**NO debe existir** (borrado automáticamente durante la creación):
 - `Dockerfile`
 - `compose.yaml`, `compose.prod.yaml`
 - `nginx.conf`
@@ -92,9 +92,9 @@ El proyecto debe tener **uno u otro, no ambos**. Durante la auditoría:
 - `Dockerfile`
 - `compose.yaml`, `compose.prod.yaml`
 - `nginx.conf` (si sirve estáticos)
-- Variable de repositorio `DEPLOY_TARGET=container` (GitHub: Settings > Secrets and variables > Actions > Variables)
+- Variable de repositorio `DEPLOY_TARGET=container` (configurada automáticamente durante la creación)
 
-**NO debe existir** (borrar con confirmación explícita):
+**NO debe existir** (borrado automáticamente si existe):
 - `wrangler.jsonc`
 - `wrangler` como dependencia
 
