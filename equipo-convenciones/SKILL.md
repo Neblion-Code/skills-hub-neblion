@@ -95,11 +95,11 @@ Sigue este orden y no avances sin respuesta a cada pregunta:
 6. **Despliegue del frontend.** Pregunta si va en Worker o en contenedor. La plantilla de landing Astro usa contenedor por defecto; confirma si el proyecto sigue ese patrón.
 7. **Configuración automática del despliegue** (solo si se creó el repo remoto en el paso anterior):
    - **Worker:**
-     - Configura la variable de repositorio: `gh api repos/{owner}/{repo}/actions/variables -f name=DEPLOY_TARGET -f value=worker`
-     - Solicita los secretos de Cloudflare (`CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`) y configúralos: `gh secret set <SECRET_NAME> --repo <owner>/<repo>`
+     - Configura la variable de repositorio: `gh api repos/Neblion-Code/<nombre-proyecto>/actions/variables -f name=DEPLOY_TARGET -f value=worker`
+     - Solicita los secretos de Cloudflare (`CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`) y configúralos: `gh secret set <SECRET_NAME> --repo Neblion-Code/<nombre-proyecto>`
      - Borra archivos de contenedor: `Dockerfile`, `compose*.yaml`, `nginx.conf`
    - **Contenedor:**
-     - Configura la variable de repositorio: `gh api repos/{owner}/{repo}/actions/variables -f name=DEPLOY_TARGET -f value=container`
+     - Configura la variable de repositorio: `gh api repos/Neblion-Code/<nombre-proyecto>/actions/variables -f name=DEPLOY_TARGET -f value=container`
      - Borra `wrangler.jsonc` si existe
 8. **Documentación.** Crea solo documentos pertinentes en `docs/`, con instrucciones de qué hacer y qué evitar, ejemplos cuando ayuden. Añade un script para generar el árbol de documentación en `docs/README.md` y un hook que lo actualice.
 9. **Auditoría.** Comprueba `AGENTS.md`, los ficheros obligatorios del tipo (ver referencias), las tareas de `mise`, y las reglas de datos, secretos y logs. Entrega un informe breve: qué cumple, qué falta y qué has cambiado.
