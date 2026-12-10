@@ -117,14 +117,15 @@ Si falta algo o hay una contradicción:
 
 ## Despliegue: Worker o contenedor
 
-El proyecto debe tener **uno u otro, no ambos**. Durante la auditoría:
+El proyecto debe tener **uno u otro, no ambos**. La variable de repositorio `DEPLOY_TARGET` indica al pipeline qué tipo de despliegue usar.
 
 ### Si el proyecto es Worker:
 
 **Debe existir:**
 - `wrangler.jsonc` en la raíz
 - `wrangler` como dependencia de desarrollo
-- Variable `DEPLOY_TARGET=worker` en el repo
+- Variable de repositorio `DEPLOY_TARGET=worker` (GitHub: Settings > Secrets and variables > Actions > Variables)
+- Secretos de repositorio: `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`
 
 **NO debe existir** (borrar con confirmación explícita):
 - `Dockerfile`, `compose*.yaml`, `nginx.conf`
@@ -133,7 +134,7 @@ El proyecto debe tener **uno u otro, no ambos**. Durante la auditoría:
 
 **Debe existir:**
 - `Dockerfile`, `compose*.yaml`, `nginx.conf` (si sirve estáticos)
-- Variable `DEPLOY_TARGET=container` en el repo
+- Variable de repositorio `DEPLOY_TARGET=container` (GitHub: Settings > Secrets and variables > Actions > Variables)
 
 **NO debe existir** (borrar con confirmación explícita):
 - `wrangler.jsonc`
