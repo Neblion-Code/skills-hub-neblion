@@ -117,9 +117,41 @@ Si falta algo o hay una contradicción:
 
 ## Despliegue: Worker o contenedor
 
-- **Contenedor en VPS (referencia para landing Astro):** conserva `Dockerfile`, `compose*.yaml`, `nginx.conf` (si sirve estáticos), con `DEPLOY_TARGET=container`. Elimina `wrangler.jsonc` si existe.
-- **Web estática en Cloudflare Workers:** hace falta `wrangler.jsonc` (ver `references/frontend-astro.md`) y la variable de repositorio `DEPLOY_TARGET=worker`. Elimina `Dockerfile`, `nginx.conf`, `compose.yaml` y `compose.prod.yaml`. **Espera confirmación explícita antes de borrar estos archivos.**
-- Si no está claro cuál es, pregunta. No dejes los dos.
+El proyecto debe tener **uno u otro, no ambos**. Durante la auditoría:
+
+### Si el proyecto es Worker:
+
+**Debe existir:**
+- `wrangler.jsonc` en la raíz
+- `wrangler` como dependencia de desarrollo
+- Variable `DEPLOY_TARGET=worker` en el repo
+
+**NO debe existir** (borrar con confirmación explícita):
+- `Dockerfile`, `compose*.yaml`, `nginx.conf`
+
+### Si el proyecto es contenedor (referencia):
+
+**Debe existir:**
+- `Dockerfile`, `compose*.yaml`, `nginx.conf` (si sirve estáticos)
+- Variable `DEPLOY_TARGET=container` en el repo
+
+**NO debe existir** (borrar con confirmación explícita):
+- `wrangler.jsonc`
+
+### Pipelines de CI/CD
+
+Según el tipo de despliegue, los pipelines deben incluir solo lo pertinente:
+
+**Worker:**
+- `wrangler versions upload` en dev
+- `wrangler deploy` al etiquetar `v*`
+- Sin pasos de Docker build/push
+
+**Contenedor:**
+- Docker build y push a GHCR
+- Sin referencias a Wrangler
+
+Si no está claro cuál es, pregunta. No dejes los dos.
 
 ## Auditoría frontend
 

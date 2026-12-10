@@ -69,24 +69,46 @@ Crea solo documentos pertinentes. Incluye ejemplos cuando aclaren una convenció
 - commitlint con `@commitlint/config-conventional` en el hook `commit-msg`.
 - Tests: Vitest para lógica. Playwright para flujos clave (pendiente en la plantilla actual).
 
-## Despliegue como contenedor (referencia)
+## Despliegue: Worker o contenedor
 
-`Dockerfile`, `compose*.yaml` y `nginx.conf` en la raíz. Variable de repositorio `DEPLOY_TARGET=container`.
+El proyecto debe tener **uno u otro, no ambos**. Durante la auditoría:
 
-Si el proyecto se despliega como Worker, debe existir `wrangler.jsonc` y se deben eliminar los archivos de contenedor. **Espera confirmación explícita antes de borrar `Dockerfile`, `compose*.yaml` y `nginx.conf`.**
+### Si el proyecto es Worker:
 
-## Despliegue como Worker
+**Debe existir:**
+- `wrangler.jsonc` en la raíz
+- `wrangler` como dependencia de desarrollo
 
-`wrangler.jsonc` en la raíz y `wrangler` como dependencia de desarrollo:
+**NO debe existir** (borrar con confirmación explícita):
+- `Dockerfile`
+- `compose.yaml`, `compose.prod.yaml`
+- `nginx.conf`
+- Variable `DEPLOY_TARGET=worker` en el repo
 
-```jsonc
-{
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "<nombre-del-proyecto>",
-  "compatibility_date": "<fecha-de-creación>",
-  "assets": { "directory": "./dist" }
-}
-```
+### Si el proyecto es contenedor (referencia):
+
+**Debe existir:**
+- `Dockerfile`
+- `compose.yaml`, `compose.prod.yaml`
+- `nginx.conf` (si sirve estáticos)
+- Variable `DEPLOY_TARGET=container` en el repo
+
+**NO debe existir** (borrar con confirmación explícita):
+- `wrangler.jsonc`
+- `wrangler` como dependencia
+
+### Pipelines de CI/CD
+
+Según el tipo de despliegue, los pipelines deben incluir solo lo pertinente:
+
+**Worker:**
+- `wrangler versions upload` en dev
+- `wrangler deploy` al etiquetar `v*`
+- Sin pasos de Docker build/push
+
+**Contenedor:**
+- Docker build y push a GHCR
+- Sin referencias a Wrangler
 
 ## Formulario de contacto
 
