@@ -1,0 +1,98 @@
+# Frontend
+
+## Tipos
+
+- **Landing** (`template-landing-astro`): Astro estático. Despliegue en contenedor (VPS). Lo que sigue describe esta plantilla.
+- **A medida** (`template-frontend-custom`, para CRM, paneles de administración, ecommerce…): su estructura y framework se definen en esa plantilla. Hasta entonces, léete su `README.md` y su `AGENTS.md`, y aplica de este documento solo "Herramientas" y "Ficheros obligatorios". El manual prevé Nuxt o Vue en VPS para estos proyectos: confírmalo con el usuario.
+
+## Landing (Astro)
+
+## Estructura
+
+```
+src/
+├── components/
+│   ├── sections/   # bloques de página: Hero, Features, Footer, ContactForm
+│   └── ui/         # piezas genéricas: Button, Card, Container, Section
+├── config/site.ts  # nombre, URL, contacto y enlaces del sitio
+├── data/           # contenido en TypeScript (features.ts)
+├── layouts/BaseLayout.astro
+├── pages/
+├── styles/         # _tokens.scss, _mixins.scss, global.scss
+└── types/index.ts
+```
+
+- `ui/` no lleva contenido del cliente. `sections/` compone `ui/` con datos de `config/` y `data/`.
+- Los textos y enlaces del cliente salen de `site.ts` o `data/`, no de los componentes.
+- Estilos con SCSS: colores, tipografía y espacios en `_tokens.scss`, y utilidades en `_mixins.scss`. No usar valores sueltos en los componentes.
+
+## Documentación recomendada
+
+Estructura condicional para proyectos frontend:
+
+```text
+docs/
+├── README.md
+├── code-style.md
+├── project-structure.md
+├── theme-and-accessibility.md
+└── forms-and-integrations.md
+```
+
+- `code-style.md`: principios KISS, YAGNI, DRY, SOLID adaptados al stack.
+- `project-structure.md`: qué va en cada carpeta y por qué.
+- `theme-and-accessibility.md`: tokens, paleta, accesibilidad.
+- `forms-and-integrations.md`: contratos con servicios externos (APIs, formularios).
+
+Crea solo documentos pertinentes. Incluye ejemplos cuando aclaren una convención.
+
+## Herramientas
+
+| Para | Herramienta | Fichero |
+|---|---|---|
+| Paquetes | pnpm | `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml` |
+| Formato | Prettier con `prettier-plugin-astro` | `.prettierrc` |
+| Lint | ESLint con `typescript-eslint` y `eslint-plugin-astro` | `eslint.config.mjs` |
+| Estilos | Stylelint con `stylelint-config-standard-scss` | `.stylelintrc.json` |
+| Tipos | `astro check` | `tsconfig.json` |
+| Hooks | husky y lint-staged | `.husky/pre-commit` |
+
+`.prettierrc` del template: `semi: true`, `singleQuote: true`, `trailingComma: "es5"`, `printWidth: 100`.
+
+## Ficheros obligatorios del template
+
+- `AGENTS.md` (reglas) y `CLAUDE.md` (solo apunta a `AGENTS.md`).
+- `.gitignore` con `.env`, `.env.*` (permitiendo `.env.example`), `node_modules`, `dist` y `.astro`.
+- `.env.example`, `mise.toml`, `README.md`.
+- `.github/workflows/`, `.github/dependabot.yml` y `CODEOWNERS`.
+- `.claude/settings.json` y `opencode.json` con las denegaciones de secretos y volcados.
+- commitlint con `@commitlint/config-conventional` en el hook `commit-msg`.
+- Tests: Vitest para lógica. Playwright para flujos clave (pendiente en la plantilla actual).
+
+## Despliegue como contenedor (referencia)
+
+`Dockerfile`, `compose*.yaml` y `nginx.conf` en la raíz. Variable de repositorio `DEPLOY_TARGET=container`.
+
+Si el proyecto se despliega como Worker, debe existir `wrangler.jsonc` y se deben eliminar los archivos de contenedor. **Espera confirmación explícita antes de borrar `Dockerfile`, `compose*.yaml` y `nginx.conf`.**
+
+## Despliegue como Worker
+
+`wrangler.jsonc` en la raíz y `wrangler` como dependencia de desarrollo:
+
+```jsonc
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "<nombre-del-proyecto>",
+  "compatibility_date": "<fecha-de-creación>",
+  "assets": { "directory": "./dist" }
+}
+```
+
+## Formulario de contacto
+
+El formulario envía un `POST` a `/api/contact`. En la plantilla Astro, el servicio que lo procesa es un proyecto aparte (`email-contact-api`). Por tanto:
+
+- **Auditoría frontend:** revisa la integración desde la landing (validación de cliente, manejo de errores, UX del formulario).
+- **Auditoría backend:** revisa las protecciones del endpoint (validación en servidor, límites de peticiones, Turnstile, etc.).
+
+No mezcles ambos lados a menos que el usuario pida expresamente una auditoría completa.
