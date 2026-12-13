@@ -16,7 +16,7 @@ Squash de `dev` a `main` rompe el re-etiquetado, porque el SHA probado deja de e
 ## PR y commits
 
 - PR pequeñas: como guía, menos de 400 líneas y 1 o 2 días de trabajo.
-- Commits convencionales: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `ci`. Ejemplo: `feat: añadir formulario de contacto`. Con gitmoji: `feat: ✨ añadir formulario`.
+- Commits convencionales: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `ci`. Ejemplo: `feat(scope): añadir formulario de contacto`. Con gitmoji: `feat(scope): ✨ añadir formulario`.
 - SemVer en los tags: cambio incompatible sube MAJOR, funcionalidad nueva MINOR, arreglo PATCH.
 
 ## CI de imagen
