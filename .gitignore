@@ -1,1 +1,23 @@
+# Archivos de sistema
 .DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporales
+*.tmp
+*.temp
+*.log
+
+# Backups
+*.bak
+
+# Variables de entorno
+.env
+.env.*
+!.env.example

@@ -1,0 +1,103 @@
+name: Release Skill
+
+on:
+  workflow_dispatch:
+    inputs:
+      skill:
+        description: "Nombre de la skill que quieres publicar"
+        required: true
+        type: choice
+        options:
+          - equipo-convenciones
+          - backend-python
+          - frontend
+          - devops
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Release selected skill
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Ensure release comes from main
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "Releases must be created from main."
+            exit 1
+          fi
+
+      - name: Read skill version
+        id: skill
+        env:
+          SKILL_NAME: ${{ inputs.skill }}
+        run: |
+          python -m pip install pyyaml
+
+          python - <<'PY'
+          import os
+          import re
+          import yaml
+          from pathlib import Path
+
+          name = os.environ["SKILL_NAME"]
+
+          if not re.fullmatch(r"[a-z0-9-]+", name):
+              raise SystemExit("Invalid skill name")
+
+          path = Path("skills") / name / "SKILL.md"
+
+          if not path.is_file():
+              raise SystemExit(f"Skill not found: {path}")
+
+          content = path.read_text(encoding="utf-8")
+          match = re.match(r"\A---\s*\n(.*?)\n---", content, re.S)
+
+          if not match:
+              raise SystemExit("Invalid SKILL.md frontmatter")
+
+          metadata = yaml.safe_load(match.group(1))
+
+          if metadata.get("name") != name:
+              raise SystemExit("Frontmatter name does not match directory")
+
+          version = metadata.get("metadata", {}).get("version", "")
+
+          if not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", str(version)):
+              raise SystemExit(f"Invalid stable SemVer version: {version}")
+
+          tag = f"skill-{name}-v{version}"
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"name={name}\n")
+              output.write(f"version={version}\n")
+              output.write(f"tag={tag}\n")
+          PY
+
+      - name: Check tag does not exist
+        env:
+          TAG: ${{ steps.skill.outputs.tag }}
+        run: |
+          git fetch --tags
+
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "Tag $TAG already exists."
+            exit 1
+          fi
+
+      - name: Create and push tag
+        env:
+          TAG: ${{ steps.skill.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git tag -a "$TAG" -m "Release $TAG"
+          git push origin "$TAG"
