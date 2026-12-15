@@ -6,7 +6,7 @@ Catálogo de skills para el equipo de Neblion Code. Cada skill vive en su propio
 
 | Skill | Versión | Descripción |
 |-------|---------|-------------|
-| [`equipo-convenciones`](./skills/equipo-convenciones/) | 0.2.1 | Convenciones de código, estructura de repos, flujo Git, CI y seguridad del equipo. |
+| [`equipo-convenciones`](./skills/equipo-convenciones/SKILL.md) | 0.2.1 | Convenciones de código, estructura de repos, flujo Git, CI y seguridad del equipo. |
 
 ## Instalación
 
