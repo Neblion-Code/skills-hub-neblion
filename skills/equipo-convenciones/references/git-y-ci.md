@@ -23,7 +23,7 @@ Squash de `dev` a `main` rompe el re-etiquetado, porque el SHA probado deja de e
 
 Los pipelines genéricos de referencia están en el repo `Neblion-Code/template-pipelines` (carpetas `frontend/` y `backend/`). Se parte de ellos y se modifican según el proyecto. Contrato: llaman solo a las tareas `lint`, `test` y `build` de `mise.toml`.
 
-- Dos jobs. `checks` con `contents: read` y sin permisos de escritura. `build` con `packages: write`, depende de `checks` y no ejecuta tests.
+- Tres jobs. `checks` (lint y tests) y `security` (escáneres), ambos con `contents: read` y sin permisos de escritura. `build` con `packages: write`, depende de `checks` y `security`, y no ejecuta tests.
 - `permissions: {}` a nivel de workflow y permisos concretos en cada job.
 - Actions fijadas por SHA completo, con la versión como comentario. No usar etiquetas como `@v4`.
 - `persist-credentials: false` en los checkouts que no hagan push.

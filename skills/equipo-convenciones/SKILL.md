@@ -77,6 +77,8 @@ Estos son los repos privados de la organización `Neblion-Code`, fuente de verda
 | **template-backend-fastapi** | https://github.com/Neblion-Code/template-backend-fastapi | Backend con FastAPI, uv, ruff |
 | **template-frontend-custom** | https://github.com/Neblion-Code/template-frontend-custom | Frontend a medida (CRM, paneles, ecommerce) |
 
+Versión de los pipelines que usa esta skill: **`PIPELINES_TAG = v1.0.0`**. Es la única referencia a cambiar: cuando `template-pipelines` publique una etiqueta nueva, se actualiza aquí.
+
 ## Crear un proyecto
 
 Sigue este orden y no avances sin respuesta a cada pregunta:
@@ -88,12 +90,12 @@ Sigue este orden y no avances sin respuesta a cada pregunta:
 2. **Revisa la plantilla.** Antes de clonar, revisa el repo correspondiente de la tabla anterior: lee `README.md`, `AGENTS.md`, `docs/` y la configuración relevante para ese tipo de proyecto. Si tienes una copia local, úsala para la inspección; si no, clona en una carpeta temporal.
 3. **Accede a las plantillas.** Clónalas con `gh repo clone Neblion-Code/<repo> <carpeta>` o `git clone git@github.com:Neblion-Code/<repo>.git`, con la clave SSH del usuario. Si no hay acceso, díselo y para. No busques ni pidas credenciales.
 4. **Proyecto nuevo.** Pide el nombre. Clona la plantilla con `--depth 1` en la carpeta del proyecto, borra su `.git`, ejecuta `git init` y sustituye el nombre de la plantilla en `package.json` o `pyproject.toml` y en la configuración. No crees el repo remoto sin preguntar.
-5. **Pipelines.** Repo de referencia: https://github.com/Neblion-Code/template-pipelines (carpetas `frontend/` y `backend/`).
-   - Si el proyecto no tiene `.github/workflows/`: copia el `.github/` del tipo que corresponda (los dos frontends usan `frontend/`). Si quedan marcadores `<SHA>` o `<DIGEST>`, ejecuta primero `python3 <clon>/scripts/pin.py --dry-run <proyecto>/.github` y después sin `--dry-run`. Necesita `gh` autenticado, Docker con buildx y Python 3.9 o superior.
+5. **Pipelines.** Repo de referencia: https://github.com/Neblion-Code/template-pipelines (carpetas `frontend/` y `backend/`), en la etiqueta `PIPELINES_TAG`. Clónalo con `git clone --depth 1 --branch <PIPELINES_TAG> git@github.com:Neblion-Code/template-pipelines.git <carpeta-temporal>`.
+   - Si el proyecto no tiene `.github/workflows/`: copia el `.github/` del tipo que corresponda desde ese clon (los dos frontends usan `frontend/`). Si quedan marcadores `<SHA>` o `<DIGEST>`, ejecuta primero `python3 <clon>/scripts/pin.py --dry-run <proyecto>/.github` y después sin `--dry-run`. Necesita `gh` autenticado, Docker con buildx y Python 3.9 o superior.
    - Si ya los tiene: compáralos con la referencia y propón las diferencias. No sobrescribas.
    - Comprueba que `mise.toml` define las tareas `lint`, `test` y `build` (frontend) o `lint` y `test` (backend).
-6. **Despliegue del frontend.** Pregunta si va en Worker o en contenedor. La plantilla de landing Astro usa contenedor por defecto; confirma si el proyecto sigue ese patrón.
-7. **Configuración automática del despliegue** (solo si se creó el repo remoto en el paso anterior):
+6. **Despliegue del frontend.** Las plantillas no traen ningún despliegue por defecto. Si es una landing o un frontend a medida, pregunta siempre cómo quiere desplegarlo: **Cloudflare Worker** o **contenedor (Docker)**. No supongas ninguno; con la respuesta aplica el paso 7.
+7. **Configuración automática del despliegue del frontend** (solo si se creó el repo remoto en el paso anterior; el backend no usa `DEPLOY_TARGET`):
    - **Worker:**
      - Configura la variable de repositorio: `gh api repos/Neblion-Code/<nombre-proyecto>/actions/variables -f name=DEPLOY_TARGET -f value=worker`
      - Solicita los secretos de Cloudflare (`CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`) y configúralos: `gh secret set <SECRET_NAME> --repo Neblion-Code/<nombre-proyecto>`
@@ -142,7 +144,7 @@ El proyecto debe tener **uno u otro, no ambos**. La configuración se realiza au
 
 **Debe existir:**
 - `Dockerfile`, `compose*.yaml`, `nginx.conf` (si sirve estáticos)
-- Variable de repositorio `DEPLOY_TARGET=container` (configurada automáticamente)
+- Variable de repositorio `DEPLOY_TARGET=container` (configurada automáticamente; solo frontend, en backend no existe)
 
 **NO debe existir** (borrado automáticamente si existe):
 - `wrangler.jsonc`
@@ -169,7 +171,8 @@ Al auditar un proyecto frontend, revisa:
 - `AGENTS.md` y la documentación de `docs/`.
 - Ficheros obligatorios del tipo (ver [frontend-astro](references/frontend-astro.md)).
 - Tareas de `mise` (`lint`, `test`, `build`).
-- Despliegue: contenedor o Worker, según la referencia del proyecto.
+- Despliegue: contenedor o Worker, según `DEPLOY_TARGET` y la referencia del proyecto. Sin la variable no se despliega nada; si falta, repórtalo.
+- Pipelines: compara `.github/` (workflows y `dependabot.yml`) con `frontend/.github/` de `template-pipelines` en `PIPELINES_TAG` (clon con `--branch`). Reporta diferencias de jobs, acciones sin SHA, imágenes sin digest, `permissions` más amplios, ausencia de `dependabot.yml` o de los jobs de seguridad. No sobrescribas: propón los cambios y espera confirmación. Son rutas sensibles.
 - Integración con servicios externos (formularios, APIs). Revisa el contrato desde el frontend; deja las protecciones del endpoint para la auditoría backend.
 - Dependencias faltantes: lista siempre las que faltan y espera confirmación antes de instalarlas.
 - Estructura del código: `code-style.md` con principios KISS, YAGNI, DRY, SOLID.
@@ -184,6 +187,7 @@ Al auditar un proyecto backend, revisa:
 - `AGENTS.md` y la documentación de `docs/`.
 - Ficheros obligatorios del tipo (ver [backend-fastapi](references/backend-fastapi.md)).
 - Tareas de `mise` (`lint`, `test`).
+- Pipelines: compara `.github/` (workflows y `dependabot.yml`) con `backend/.github/` de `template-pipelines` en `PIPELINES_TAG` (clon con `--branch`). Reporta diferencias de jobs, acciones sin SHA, imágenes sin digest, `permissions` más amplios, ausencia de `dependabot.yml` o de los jobs de seguridad. El backend no usa `DEPLOY_TARGET`. No sobrescribas: propón los cambios y espera confirmación. Son rutas sensibles.
 - Arquitectura: router, servicio, repositorio, esquemas.
 - Base de datos: migraciones, idempotencia, transacciones.
 - Protecciones del endpoint: validación en servidor, límites de peticiones, etc.

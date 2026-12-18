@@ -5,6 +5,8 @@ Nada de esto es asesoría legal: lo de RGPD se confirma con el asesor.
 ## Datos
 
 - DEV usa solo datos semilla, generados por un script.
+- El script de seed comprueba el entorno al arrancar y aborta si `APP_ENV` no es `dev`. Así un `.env` o una variable de PROD no puede sembrar datos en producción. Ejemplo: `if get_settings().app_env != "dev": raise SystemExit(...)`. Un test lo cubre.
+- En `compose.yaml`, el servicio de la API fija `APP_ENV: dev` explícitamente, sin depender del `.env` local.
 - Nunca un volcado de PROD en equipos ni en sesiones de IA. Si hace falta depurar con datos reales, un volcado anonimizado, fuera de `~/code` (~/code es un nombre sugerente, tendrá que ser fuera del repo).
 - Ningún MCP ni credencial con acceso a la base de PROD.
 - No recoger datos de categorías especiales (salud, alergias, notas libres) sin hablarlo antes con el asesor.

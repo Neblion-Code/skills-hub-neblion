@@ -2,29 +2,42 @@
 
 ## Tipos
 
-- **Landing** (`template-landing-astro`): Astro estático. Despliegue en contenedor (VPS). Lo que sigue describe esta plantilla.
+- **Landing** (`template-landing-astro`): Astro estático. La plantilla no trae despliegue por defecto: al crear el proyecto, la skill pregunta si va en Worker o en contenedor y configura el elegido (ver "Despliegue"). Lo que sigue describe esta plantilla.
 - **A medida** (`template-frontend-custom`, para CRM, paneles de administración, ecommerce…): su estructura y framework se definen en esa plantilla. Hasta entonces, léete su `README.md` y su `AGENTS.md`, y aplica de este documento solo "Herramientas" y "Ficheros obligatorios". El manual prevé Nuxt o Vue en VPS para estos proyectos: confírmalo con el usuario.
 
 ## Landing (Astro)
 
 ## Estructura
 
+Arquitectura de **Vertical Slicing** (un módulo aislado por sección o dominio), sin Content Collections:
+
 ```
 src/
-├── components/
-│   ├── sections/   # bloques de página: Hero, Features, Footer, ContactForm
-│   └── ui/         # piezas genéricas: Button, Card, Container, Section
-├── config/site.ts  # nombre, URL, contacto y enlaces del sitio
-├── data/           # contenido en TypeScript (features.ts)
-├── layouts/BaseLayout.astro
-├── pages/
-├── styles/         # _tokens.scss, _mixins.scss, global.scss
-└── types/index.ts
+├── core/                 # infraestructura global
+│   ├── config/site.ts    # nombre, URL, contacto y enlaces del sitio
+│   ├── layouts/          # BaseLayout.astro (SEO)
+│   └── styles/           # _tokens.scss, _mixins.scss, global.scss
+├── shared/               # agnóstico, reutilizable entre features
+│   ├── components/       # UI genérica (Button, Card, Container, Section) y Footer
+│   └── types/, utils/, assets/   # solo si hacen falta
+├── features/
+│   └── <feature>/        # p. ej. home
+│       ├── <Feature>View.astro   # composición visual de la vista
+│       ├── components/   # componentes exclusivos (Hero, Features, ContactForm)
+│       ├── services/     # contenido y datos del feature (copy.ts, features.ts)
+│       ├── types/
+│       └── assets/       # opcional
+└── pages/                # solo enrutado
 ```
 
-- `ui/` no lleva contenido del cliente. `sections/` compone `ui/` con datos de `config/` y `data/`.
-- Los textos y enlaces del cliente salen de `site.ts` o `data/`, no de los componentes.
+- `pages/` solo importa un layout de `@core/` y una `*View.astro` de `@features/` (menos de 20 líneas). Sin componentes, servicios ni tipos dentro de `pages/`.
+- Dependencias: `pages` → `features` y `core`; `features` → `shared` y `core`; `shared` y `core` nunca importan de `features` ni de `pages`. **Un feature nunca importa de otro**: lo común se mueve a `shared/`.
+- Alias obligatorios `@core/*`, `@shared/*` y `@features/*` (en `tsconfig.json`) en lugar de rutas relativas profundas.
+- Los componentes de `shared/` no llevan contenido del cliente. Los textos y enlaces salen de `core/config/site.ts` o de `services/` del feature, no de los componentes (salvo el Hero, cuyas props pasa la `View`).
+- Imágenes en `src/` con `<Image />` de `astro:assets`; `public/` solo para favicons, `robots.txt` y estáticos sin hash.
 - Estilos con SCSS: colores, tipografía y espacios en `_tokens.scss`, y utilidades en `_mixins.scss`. No usar valores sueltos en los componentes.
+- La paleta son los ~8 tokens semánticos `$color-*` de `_tokens.scss` (bg, surface, text, muted, primary, primary-contrast, error, success), sin escalas de color. Cada proyecto la define ahí, verificando contraste WCAG AA (4.5:1 texto normal, 3:1 texto grande); los componentes no llevan colores propios.
+- No crees carpetas vacías: `shared/types`, `utils` y `assets` aparecen cuando hay algo que poner.
 
 ## Documentación recomendada
 
