@@ -8,7 +8,7 @@ on:
         required: true
         type: choice
         options:
-          - equipo-convenciones
+          - team-conventions
           - backend-python
           - frontend
           - devops

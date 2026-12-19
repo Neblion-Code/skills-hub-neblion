@@ -1,5 +1,5 @@
 ---
-name: equipo-convenciones
+name: team-conventions
 description: Convenciones de código, estructura de repos, flujo Git, CI y seguridad del equipo. Úsala al crear un proyecto desde las plantillas de la organización, al auditar uno existente, al programar, probar o revisar código (Astro, Nuxt, FastAPI), al preparar commits o PR, y al tocar Docker, CI, logs o datos de clientes.
 metadata:
   author: Neblion Code
@@ -114,7 +114,7 @@ Cuando el repo tenga `AGENTS.md`, léelo antes de empezar y compruébalo contra 
 1. Debe indicar qué es el proyecto y los comandos (`mise run setup`, `dev`, `lint`, `test`).
 2. Debe recoger las reglas de la sección "Siempre": secretos, datos semilla, logs, ramas, commits, lint y test.
 3. Debe listar las rutas sensibles que no se tocan sin pedirlo: `.github/workflows/`, `Dockerfile`, `.claude/`, `opencode.json` e infraestructura.
-4. Debe remitir a esta skill (`equipo-convenciones`).
+4. Debe remitir a esta skill (`team-conventions`).
 5. Debe enlazar a la documentación de `docs/` y orientar sobre cuándo consultarla.
 6. `CLAUDE.md` no debe duplicar reglas: solo apunta a `AGENTS.md` (importación `@AGENTS.md`).
 
