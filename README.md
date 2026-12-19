@@ -6,7 +6,7 @@ Catálogo de skills para el equipo de Neblion Code. Cada skill vive en su propio
 
 | Skill | Versión | Descripción |
 |-------|---------|-------------|
-| [`equipo-convenciones`](./skills/equipo-convenciones/SKILL.md) | 0.2.1 | Convenciones de código, estructura de repos, flujo Git, CI y seguridad del equipo. |
+| [`equipo-convenciones`](./skills/equipo-convenciones/SKILL.md) | 0.3.0 | Convenciones de código, estructura de repos, flujo Git, CI y seguridad del equipo. |
 
 ## Instalación
 
@@ -18,7 +18,7 @@ El tag fija la versión instalada, así que todo el equipo instala la misma vers
 
 ```bash
 npx skills@latest add \
-  Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.2.1 \
+  Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.3.0 \
   --skill equipo-convenciones
 ```
 
@@ -29,18 +29,18 @@ El comando se puede partir en varias líneas con `\` para que sea más legible.
 | Parte | Significado |
 |---|---|
 | `Neblion-Code/skills-hub-neblion` | El repo del catálogo |
-| `@skill-equipo-convenciones-v0.2.1` | El tag que fija la versión |
+| `@skill-equipo-convenciones-v0.3.0` | El tag que fija la versión |
 | `--skill equipo-convenciones` | La skill concreta a instalar del repo |
 
 **Opciones útiles:**
 
 ```bash
 # Instalar en todos los agentes detectados a la vez
-npx skills@latest add Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.2.1 \
+npx skills@latest add Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.3.0 \
   --skill equipo-convenciones --agent '*'
 
 # Instalación global (usuario) en vez de por proyecto
-npx skills@latest add Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.2.1 \
+npx skills@latest add Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.3.0 \
   --skill equipo-convenciones --global
 
 # Ver qué skills hay en el repo sin instalar nada
@@ -67,7 +67,7 @@ Para usar una skill sin instalarla, genera un prompt con `skills use`:
 
 ```bash
 npx skills@latest use \
-  Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.2.1 \
+  Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.3.0 \
   --skill equipo-convenciones
 ```
 
@@ -116,7 +116,7 @@ Para fijar o cambiar de versión, reinstala desde el tag que quieras:
 
 ```bash
 npx skills@latest add \
-  Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.2.1 \
+  Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.3.0 \
   --skill equipo-convenciones --force
 ```
 

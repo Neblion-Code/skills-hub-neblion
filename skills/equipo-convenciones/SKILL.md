@@ -3,7 +3,7 @@ name: equipo-convenciones
 description: Convenciones de código, estructura de repos, flujo Git, CI y seguridad del equipo. Úsala al crear un proyecto desde las plantillas de la organización, al auditar uno existente, al programar, probar o revisar código (Astro, Nuxt, FastAPI), al preparar commits o PR, y al tocar Docker, CI, logs o datos de clientes.
 metadata:
   author: Neblion Code
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # Convenciones del equipo
