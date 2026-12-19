@@ -6,7 +6,7 @@ Catálogo de skills para el equipo de Neblion Code. Cada skill vive en su propio
 
 | Skill | Versión | Descripción |
 |-------|---------|-------------|
-| [`equipo-convenciones`](./skills/equipo-convenciones/SKILL.md) | 0.3.0 | Convenciones de código, estructura de repos, flujo Git, CI y seguridad del equipo. |
+| [`team-conventions`](./skills/team-conventions/SKILL.md) | 0.3.0 | Convenciones de código, estructura de repos, flujo Git, CI y seguridad del equipo. |
 
 ## Instalación
 
@@ -18,8 +18,8 @@ El tag fija la versión instalada, así que todo el equipo instala la misma vers
 
 ```bash
 npx skills@latest add \
-  Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.3.0 \
-  --skill equipo-convenciones
+  Neblion-Code/skills-hub-neblion@skill-team-conventions-v0.3.0 \
+  --skill team-conventions
 ```
 
 El comando se puede partir en varias líneas con `\` para que sea más legible.
@@ -29,19 +29,19 @@ El comando se puede partir en varias líneas con `\` para que sea más legible.
 | Parte | Significado |
 |---|---|
 | `Neblion-Code/skills-hub-neblion` | El repo del catálogo |
-| `@skill-equipo-convenciones-v0.3.0` | El tag que fija la versión |
-| `--skill equipo-convenciones` | La skill concreta a instalar del repo |
+| `@skill-team-conventions-v0.3.0` | El tag que fija la versión |
+| `--skill team-conventions` | La skill concreta a instalar del repo |
 
 **Opciones útiles:**
 
 ```bash
 # Instalar en todos los agentes detectados a la vez
-npx skills@latest add Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.3.0 \
-  --skill equipo-convenciones --agent '*'
+npx skills@latest add Neblion-Code/skills-hub-neblion@skill-team-conventions-v0.3.0 \
+  --skill team-conventions --agent '*'
 
 # Instalación global (usuario) en vez de por proyecto
-npx skills@latest add Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.3.0 \
-  --skill equipo-convenciones --global
+npx skills@latest add Neblion-Code/skills-hub-neblion@skill-team-conventions-v0.3.0 \
+  --skill team-conventions --global
 
 # Ver qué skills hay en el repo sin instalar nada
 npx skills@latest add Neblion-Code/skills-hub-neblion --list
@@ -60,15 +60,15 @@ Una vez instalada, la skill se activa automáticamente cuando:
 Para invocar la skill explícitamente:
 
 ```
-usa la skill equipo-convenciones
+usa la skill team-conventions
 ```
 
 Para usar una skill sin instalarla, genera un prompt con `skills use`:
 
 ```bash
 npx skills@latest use \
-  Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.3.0 \
-  --skill equipo-convenciones
+  Neblion-Code/skills-hub-neblion@skill-team-conventions-v0.3.0 \
+  --skill team-conventions
 ```
 
 ### Instalación manual (sin `skills`)
@@ -77,20 +77,20 @@ Si prefieres gestionarlo a mano, copia el directorio de la skill a tu carpeta de
 
 ```bash
 # Para Claude Code
-cp -r skills-hub-neblion/skills/equipo-convenciones ~/.claude/skills/
+cp -r skills-hub-neblion/skills/team-conventions ~/.claude/skills/
 
 # Para OpenCode
-cp -r skills-hub-neblion/skills/equipo-convenciones ~/.opencode/skills/
+cp -r skills-hub-neblion/skills/team-conventions ~/.opencode/skills/
 ```
 
 Para desarrollo, un enlace simbólico hace que los cambios del repo se reflejen automáticamente:
 
 ```bash
 # Para Claude Code
-ln -s $(pwd)/skills/equipo-convenciones ~/.claude/skills/equipo-convenciones
+ln -s $(pwd)/skills/team-conventions ~/.claude/skills/team-conventions
 
 # Para OpenCode
-ln -s $(pwd)/skills/equipo-convenciones ~/.opencode/skills/equipo-convenciones
+ln -s $(pwd)/skills/team-conventions ~/.opencode/skills/team-conventions
 ```
 
 ## Actualización
@@ -104,7 +104,7 @@ Si instalaste por tag, `skills` gestiona el versionado por ti:
 npx skills@latest update
 
 # Actualizar solo una
-npx skills@latest update equipo-convenciones
+npx skills@latest update team-conventions
 
 # Solo las globales
 npx skills@latest update --global
@@ -116,8 +116,8 @@ Para fijar o cambiar de versión, reinstala desde el tag que quieras:
 
 ```bash
 npx skills@latest add \
-  Neblion-Code/skills-hub-neblion@skill-equipo-convenciones-v0.3.0 \
-  --skill equipo-convenciones --force
+  Neblion-Code/skills-hub-neblion@skill-team-conventions-v0.3.0 \
+  --skill team-conventions --force
 ```
 
 `--force` es necesario si la skill ya está instalada; sin él, `skills` no la reinstala.
@@ -141,13 +141,13 @@ Y después sincroniza la copia local:
 npx skills@latest list
 
 # Leyendo el frontmatter de la copia local
-head -10 ~/.claude/skills/equipo-convenciones/SKILL.md
+head -10 ~/.claude/skills/team-conventions/SKILL.md
 ```
 
 Los cambios de cada skill están registrados en su `CHANGELOG.md`:
 
 ```bash
-cat skills/equipo-convenciones/CHANGELOG.md
+cat skills/team-conventions/CHANGELOG.md
 ```
 
 ## Desinstalar
@@ -159,7 +159,7 @@ Si no quieres usar la skill, quítala con:
 npx skills@latest list
 
 # Quitar una skill concreta
-npx skills@latest remove equipo-convenciones
+npx skills@latest remove team-conventions
 
 # Quitar todas las skills instaladas
 npx skills@latest remove --all
@@ -169,16 +169,16 @@ Para una instalación manual, borra el directorio:
 
 ```bash
 # Para Claude Code
-rm -rf ~/.claude/skills/equipo-convenciones
+rm -rf ~/.claude/skills/team-conventions
 
 # Para OpenCode
-rm -rf ~/.opencode/skills/equipo-convenciones
+rm -rf ~/.opencode/skills/team-conventions
 ```
 
 Si usaste un enlace simbólico, borra el enlace (no el destino):
 
 ```bash
-rm ~/.claude/skills/equipo-convenciones
+rm ~/.claude/skills/team-conventions
 ```
 
 ## Estructura del repo
@@ -192,7 +192,7 @@ skills-hub-neblion/
 ├── scripts/
 │   └── validate_skills.py        # Comprobación local de frontmatter y SemVer
 ├── skills/
-│   ├── equipo-convenciones/      # Skill de convenciones del equipo
+│   ├── team-conventions/      # Skill de convenciones del equipo
 │   │   ├── SKILL.md
 │   │   ├── CHANGELOG.md
 │   │   └── references/
@@ -239,7 +239,7 @@ npx skills@latest add \
 2. Desarrolla la skill en su propio directorio dentro de `skills/`
 3. Ejecuta `python scripts/validate_skills.py` antes de abrir la PR
 4. Haz un PR hacia `dev` (no hacia `main`)
-5. Sigue las convenciones de la skill `equipo-convenciones`
+5. Sigue las convenciones de la skill `team-conventions`
 
 ## Licencia
 
